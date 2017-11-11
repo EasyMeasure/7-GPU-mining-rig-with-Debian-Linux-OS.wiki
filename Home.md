@@ -1,4 +1,4 @@
-**### 7 GPU mining rig using Debian Linux as OS**
+<h4>**7 GPU mining rig using Debian Linux as OS**</h4>
 
 **Summary**
 To satisfy my interest in blockchain and mining technologies, I build a 7 GPU mining rig using a PRIME Z270-A motherboard and Debian Linux as operating system. Since I met some quite interesting challenges to get all 7 GPUs working fine, I decided to share my experience.

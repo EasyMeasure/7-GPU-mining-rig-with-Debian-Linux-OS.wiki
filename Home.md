@@ -119,7 +119,7 @@ nvidia-settings -a [gpu:6]/GPUMemoryTransferRateOffset[2]=1300
 
 This script overclocks the 7 GPUs thereby increasing the hasrate on ethereum from roughly 11.5 MH/s to 13.4 MH/s. The total hashrate of the system was most of the time 94 MH/s.
 
-Now suppose the above script is in a file called overklokkuh.bash
+Now suppose the above script is in a file called: overklokkuh.bash.
 You can make sure that this script is executed each time on start-up by adding a start-up program in  System -> Control Center -> Startup Application and typing following command line in the program:
 xterm -e sudo bash overklokkuh.bash
 

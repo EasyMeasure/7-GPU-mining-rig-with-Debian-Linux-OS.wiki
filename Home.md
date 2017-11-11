@@ -1,10 +1,10 @@
-<h4>**7 GPU mining rig using Debian Linux as OS**</h4>
+<h4>7 GPU mining rig using Debian Linux as OS</h4>
 
-**Summary**
+**Summary**<br>
 To satisfy my interest in blockchain and mining technologies, I build a 7 GPU mining rig using a PRIME Z270-A motherboard and Debian Linux as operating system. Since I met some quite interesting challenges to get all 7 GPUs working fine, I decided to share my experience.
 I hope this story is of use for others building their own mining rigs.
 
-**Hardware**
+**Hardware**<br>
 After some experiments converting old PCs, with 3 PCI Express slots, into cheap mining rigs, I decided to build one from scratch using new components only.
 The shopping list for my mining rig is:
 1. One PRIME Z270-A motherboard with 7 PCI Express slots
@@ -26,12 +26,12 @@ The 8 GB SDRAM and 120 GB SSD drive were chosen to speed up the system so that i
 
 The GeForce GTX 1050 Ti OC 4G GPUs are definitely not the fastest ones for mining. On ethereum they mine about 10.5 MH/s (windows) to about 11.5 MH/s (Linux). After overclocking they appear to mine a very stable 13.4 MH/s. Since these GPUs are relatively cheap and have relatively low power consumption figures, they appeared to produce the highest mining profit per invested euro in The Netherlands, November 2017 as compared to other commercially available GPUs.
 
-**Building the rig**
+**Building the rig**<br>
 There are plenty of youtube videos on how to connect power supply, processor, SDRAM, SSD Drive and riser sets to a motherboard so I'll skip this step.
 Figure 1 shows a photo of the rig that was just built on a wooden plank.
 Figure 1. Photo of the mining rig
 
-Configuration of the motherboard
+**Configuration of the motherboard**<br>
 Correct configuration of the BIOS appears to be crucial for making the system to work well with 7 GPUs. It was observed that, out of the box, the motherboard only supported 3 GPUs at the same time and connecting more GPUs resulted in a system that hangs before starting up the operating system. This issue occurs both in Windows and Linux.
 A very good tutorial for configuring the PRIME Z270-A motherboard can be found on youtube https://www.youtube.com/watch?v=DR-FkpU2KfI 
 A short action list to configure the motherboard:
@@ -49,7 +49,7 @@ A short action list to configure the motherboard:
 
 These motherboard settings make sure that all GPUs are recognized, and that the rig restarts automatically after power loss.
 
-**Installing the Debian Linux OS and software**
+**Installing the Debian Linux OS and software**<br>
 It is noted that in November 2017, Debian Stretch is the most recent distribution. However, it appeared that under Debian Stretch, issues occur with the NvidiaGraphicsDrivers. The drivers install correctly following the procedure on https://wiki.debian.org/NvidiaGraphicsDrivers but issues were encountered during configuration and overclocking of the GPUs. In order not to loose time, Debian Jessie 8.9 was installed and under this OS the drivers worked like a charm.
 
 How to install Debian Linux from a USB stick is described in detail elsewhere. Here, I just mention a few headlines:
@@ -83,13 +83,13 @@ nvidia-xconfig-a --cool-bits=28 --allow-empty-initial-configuration and a new xo
 21. Now check with nvidia-settings that all GPUs are recognized and if yes then congratulations, you successfully installed 7 GPUs on one motherboard.
 22. Because of the virtual screens, the menu buttons on the task bars and the time may appear 7 times. You can click on one of them, then attach them to the task bar, then click on the attached one again and select remove from task bar. After this all 7 buttons disappear. After this you can add the button again and this time only 1 button will appear, as it should.
 
-**Installing mining software**
+**Installing mining software**<br>
 I used the claymore dual miner for dual mining of ethereum and siacoin in nanopool, see https://eth.nanopool.org for more info and downloading the required software.
 Just for the sake of reproducibility: I used the following version of mining software that you can download at nanopool: Claymore.s.Dual.Ethereum.Decred_Siacoin_Lbry_Pascal.AMD.NVIDIA.GPU.Miner.v9.6.-.LINUX.tar.gz
 
 Obviously you can also install your favorite mining software.
 
-Autostarting the miner after power failure
+**Autostarting the miner after power failure**<br>
 This appears to be less straightforward as it seems when you use the claymore mining software (and probably also other software). What you would like to happen after a power failure is that the computer automatically restarts, logs in and starts the miner.
 The automatic restart was realized during configuration of the motherboard. The autologin during installation of the Debian Jessie software, so we only need to make sure that the miner automatically starts.
 What we would like it to do is open a terminal, start the miner and send the output generated during the mining process to the terminal in order to monitor what is going on. However, to realize this, we should start the miner after logging into the GUI and not before that.
@@ -98,7 +98,7 @@ A very simple procedure to deal with this is to go to System -> Control Center -
 xterm -hold -e sudo bash /home/user/Desktop/claymore/miningscript.bash
 -hold makes sure that the terminal does not close. miningscript.bash is the mining script and it is assumed that this script is present in a claymore directory placed on the Desktop of user with name "user".
 
-**Overclocking of the miner**
+**Overclocking of the miner**<br>
 During software installation, we have prepared the miner for overclocking. The overclocking procedure is also not straightforward since overclocking using the nvidia-settings functionality does not work because the software was intentionally developed to "forget all settings" when the computer is restarted.
 In order to deal with this a bash script was made that overclocks the GPUs each time the computer is restarted:
 

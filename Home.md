@@ -16,7 +16,7 @@ The shopping list for my mining rig is:
 7. Seven GPUs type GeForce GTX 1050 Ti OC 4G
 8. Six riser sets for placing 6 of the 7 GPUs next to the motherboard.
 
-The motherboard was chosen because of the large number of 7 PCI Express slots. Small disadvantage is that the lay-out of the motherboard is such that only one GPU can be placed on it. All other GPUs need to be placed elsewhere using risers but since these are very cheap if bought through, for example, AliExpress, this is quit acceptable.
+The motherboard was chosen because of the large number of 7 PCI Express slots. Small disadvantage is that the lay-out of the motherboard is such that only one GPU can be placed on it. All other GPUs need to be placed elsewhere using risers but since these are very cheap if bought through, for example, AliExpress, this is quite acceptable.
 
 The processor could also have been a cheaper Intel Celeron but the Intel Pentium G4400 was chosen for to make the system sufficiently fast to use it as a desktop computer during mining.
 
@@ -29,6 +29,7 @@ The GeForce GTX 1050 Ti OC 4G GPUs are definitely not the fastest ones for minin
 **Building the rig**<br>
 There are plenty of youtube videos on how to connect power supply, processor, SDRAM, SSD Drive and riser sets to a motherboard so I'll skip this step.
 Figure 1 shows a photo of the rig that was just built on a wooden plank.
+
 Figure 1. Photo of the mining rig
 
 **Configuration of the motherboard**<br>
